@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e5ddd5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        
+        .chat-container {
+            width: 350px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        
+        .chat-header {
+            background-color: #075e54;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 18px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        
+        .chat-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            background-color: #f0f0f0;
+        }
+
+        
+        .message {
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            max-width: 70%;
+            font-size: 14px;
+        }
+
+        
+        .sent {
+            background-color: #dcf8c6;
+            align-self: flex-end;
+        }
+
+        
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+        }
+
+        input {
+            flex: 1;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 8px 12px;
+            background-color: #075e54;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #064c45;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">Chat App</div>
+
+        
+        <div class="chat-messages" id="chatMessages"></div>
+
+        
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Type a message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        
+        function sendMessage() {
+            let input = document.getElementById("messageInput");
+            let messageText = input.value;
+
+            if (messageText === "") {
+                return;
+            }
+
+            
+            let messageDiv = document.createElement("div");
+            messageDiv.classList.add("message", "sent");
+            messageDiv.innerText = messageText;
+
+            document.getElementById("chatMessages").appendChild(messageDiv);
+
+            
+            input.value = "";
+
+            
+            let chatBox = document.getElementById("chatMessages");
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
